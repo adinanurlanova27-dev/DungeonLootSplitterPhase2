@@ -66,7 +66,7 @@ input {
     border: 1px solid #666666;
     border-radius: 4px;
     background-color:#ffffff;
-    color: 1b2a22;
+    color: #1b2a22;
 
 }
 
@@ -84,21 +84,14 @@ button {
 button:hover:not(:disabled){
     background-color: #2e2e52;
 }
-button:disabled{
+button: disabled{
     background-color: #9ca3af;
-    color:1b2a22;
-    cursor:not-alowed;
+    color: #1b2a22;
+    cursor: not-allowed;
 }
 
 .status-message {
     color: #b00020;
-    font-weight: bold;
-    min-height: 1.5rem;
-    margin: 0.5rem 0;
-}
-
-.status-message.success {
-    color: #166534;
     font-weight: bold;
     min-height: 1.5rem;
     margin: 0.5rem 0;
@@ -108,7 +101,7 @@ button:disabled{
 }
 #empty-loot-message{
     color: #374151;
-    font-style:italic;
+    font-style: italic;
     margin: 0 0 1rem 0;
 }
 
