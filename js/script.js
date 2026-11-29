@@ -1,5 +1,5 @@
 // Shared loot array acting as the single source of truth for loot state
-const loot = [];
+const lootInventory = [];
 
 // Valid party size state (null when empty or invalid)
 let partySize = null;
@@ -82,7 +82,7 @@ function addLoot() {
     }
 
     // Store each item as a plain object literal with name, value, and quantity
-    loot.push({
+    lootInventory.push({
         name: itemName,
         value: itemValue,
         quantity: itemQuantity
@@ -102,11 +102,11 @@ function addLoot() {
 
 // Removes the selected loot item using splice() and refreshes the UI
 function removeLoot(index) {
-    if (index < 0 || index >= loot.length) {
+    if (index < 0 || index >= lootInventory.length) {
         return;
     }
 
-    loot.splice(index, 1);
+    lootInventory.splice(index, 1);
     validationMessage.textContent = "";
     validationMessage.className = "status-message";
     updateUI();
@@ -116,13 +116,13 @@ function removeLoot(index) {
 function updateUI() {
     // 1. Calculate totals from state using a traditional indexed for loop
     let totalLoot = 0;
-    for (let i = 0; i < loot.length; i++) {
-        totalLoot += loot[i].value * loot[i].quantity;
+    for (let i = 0; i < lootInventory.length; i++) {
+        totalLoot += lootInventory[i].value * lootInventory[i].quantity;
     }
 
     // 2. Render loot list dynamically using a loop
     lootRows.innerHTML = "";
-    const hasLoot = loot.length > 0;
+    const hasLoot = lootInventory.length > 0;
     const hasValidPartySize = partySize !== null;
 
     if (!hasLoot) {
@@ -132,21 +132,21 @@ function updateUI() {
         noLootMessage.classList.add("hidden");
         lootTableContainer.classList.remove("hidden");
 
-        for (let i = 0; i < loot.length; i++) {
+        for (let i = 0; i < lootInventory.length; i++) {
             const row = document.createElement("div");
             row.className = "loot-row";
 
             const nameCell = document.createElement("div");
             nameCell.className = "loot-cell";
-            nameCell.textContent = loot[i].name;
+            nameCell.textContent = lootInventory[i].name;
 
             const valueCell = document.createElement("div");
             valueCell.className = "loot-cell";
-            valueCell.textContent = "$" + loot[i].value.toFixed(2);
+            valueCell.textContent = "$" + lootInventory[i].value.toFixed(2);
 
             const quantityCell = document.createElement("div");
             quantityCell.className = "loot-cell";
-            quantityCell.textContent = String(loot[i].quantity);
+            quantityCell.textContent = String(lootInventory[i].quantity);
 
             const actionCell = document.createElement("div");
             actionCell.className = "loot-cell loot-actions";
