@@ -155,14 +155,6 @@ button: disabled{
     margin-top: 0.75rem;
     font-size: 1.1rem;
 }
-
-.split-results {
-    border-top: 1px solid #e5e7eb;
-    padding-top: 0.75rem;
-    margin-top: 0.75rem;
-    font-size: 1.1rem;
-}
-
 .split-results p {
     margin: 0.25rem 0;
 }
