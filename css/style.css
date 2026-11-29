@@ -84,7 +84,7 @@ button {
 button:hover:not(:disabled){
     background-color: #2e2e52;
 }
-button: disabled{
+button:disabled{
     background-color: #9ca3af;
     color: #1b2a22;
     cursor: not-allowed;
