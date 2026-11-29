@@ -1,5 +1,5 @@
 // Shared loot array acting as the single source of truth for loot state
-const lootInventory = [];
+const loot = [];
 
 // Valid party size state (null when empty or invalid)
 let partySize = null;
