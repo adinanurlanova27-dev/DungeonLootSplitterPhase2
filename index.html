@@ -1,3 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dungeon Loot Splitter Phase 2 - Track party size, manage loot items, and split gold evenly with reactive UI updates.">
+    <meta name="author" content="Adina Nurlanova">
+    <title>Dungeon Loot Splitter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Dungeon Loot Splitter</h1>
+        <p>Record, validate, and split party treasure evenly.</p>
+    </header>
+
+    <main>
+        <!-- Row 2, Left: Party Setup -->
+        <section class="panel" aria-labelledby="party-setup-heading">
+            <h2 id="party-setup-heading">Party Setup</h2>
+            <div class="form-group">
+                <label for="party-size">Number of Party Members:</label>
+                <input type="number" id="party-size" name="party-size" min="1" step="1" placeholder="e.g., 4">
+            </div>
+            <p id="party-message" class="status-message" role="alert" aria-live="polite"></p>
+        </section>
+        
 <!-- Row 2, Right: Add Loot -->
         <section class="panel" aria-labelledby="add-loot-heading">
             <h2 id="add-loot-heading">Add Loot</h2>
